@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Bot Coach for chess.com",
+  "version": "0.1.0",
+  "description": "Shows Stockfish's best move while you play chess.com computer bots.",
+  "minimum_chrome_version": "116",
+  "permissions": ["offscreen"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/play/computer*"],
+      "js": ["bridge.js"],
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.chess.com/play/computer*"],
+      "js": ["overlay.js"],
+      "css": ["overlay.css"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" }
+}
